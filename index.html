@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Zomato Admin Dashboard — Manage restaurants, orders, users, and reviews from a centralized admin panel.">
+    <title>Zomato Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ===================== LOGIN PAGE ===================== -->
+    <div id="loginPage" class="login-page">
+        <div class="login-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+
+        <div class="login-card">
+            <div class="login-brand">
+                <div class="brand-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h1>zomato</h1>
+                <p class="brand-subtitle">Admin Dashboard</p>
+            </div>
+
+            <form id="loginForm" autocomplete="off">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="admin@zomato.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                        <button type="button" id="togglePassword" class="toggle-password" aria-label="Toggle password visibility">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-wrapper">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
+
+                <button type="submit" id="loginBtn" class="login-btn">
+                    <span class="btn-text">Sign In</span>
+                    <span class="btn-loader" style="display:none;"><i class="fas fa-spinner fa-spin"></i></span>
+                </button>
+
+                <div id="loginError" class="login-error" style="display:none;">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>Invalid email or password. Try admin@zomato.com / admin123</span>
+                </div>
+            </form>
+
+            <div class="login-footer">
+                <p>© 2026 Zomato Admin Panel</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <div id="dashboardPage" class="dashboard-page" style="display:none;">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <span class="sidebar-title">zomato</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-page="dashboard">
+                        <a href="#"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+                    </li>
+                    <li class="nav-item" data-page="orders">
+                        <a href="#"><i class="fas fa-shopping-bag"></i><span>Orders</span></a>
+                    </li>
+                    <li class="nav-item" data-page="restaurants">
+                        <a href="#"><i class="fas fa-store"></i><span>Restaurants</span></a>
+                    </li>
+                    <li class="nav-item" data-page="users">
+                        <a href="#"><i class="fas fa-users"></i><span>Users</span></a>
+                    </li>
+                    <li class="nav-item" data-page="reviews">
+                        <a href="#"><i class="fas fa-star"></i><span>Reviews</span></a>
+                    </li>
+                    <li class="nav-item" data-page="settings">
+                        <a href="#"><i class="fas fa-cog"></i><span>Settings</span></a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Bar -->
+            <header class="topbar">
+                <button id="menuToggle" class="menu-toggle" aria-label="Toggle sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <div class="topbar-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search orders, restaurants…">
+                </div>
+
+                <div class="topbar-right">
+                    <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">5</span>
+                    </button>
+                    <div class="avatar-dropdown" id="avatarDropdown">
+                        <div class="avatar" id="avatarBtn">
+                            <span>A</span>
+                        </div>
+                        <div class="dropdown-menu" id="dropdownMenu">
+                            <div class="dropdown-header">
+                                <strong>Admin User</strong>
+                                <small>admin@zomato.com</small>
+                            </div>
+                            <a href="#" class="dropdown-item"><i class="fas fa-user"></i> Profile</a>
+                            <a href="#" class="dropdown-item"><i class="fas fa-cog"></i> Settings</a>
+                            <hr>
+                            <a href="#" class="dropdown-item logout-item" id="dropdownLogout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content Area -->
+            <div class="page-content">
+
+                <!-- Dashboard Section -->
+                <section id="section-dashboard" class="content-section active-section">
+                    <div class="section-header">
+                        <h2>Dashboard Overview</h2>
+                        <p class="section-subtitle">Welcome back, Admin! Here's what's happening today.</p>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card card-orders">
+                            <div class="stat-icon"><i class="fas fa-shopping-bag"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" data-target="12453">0</span>
+                                <span class="stat-label">Total Orders</span>
+                            </div>
+                            <div class="stat-trend up"><i class="fas fa-arrow-up"></i> 12.5%</div>
+                        </div>
+                        <div class="stat-card card-revenue">
+                            <div class="stat-icon"><i class="fas fa-indian-rupee-sign"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" data-target="8547600" data-prefix="₹">0</span>
+                                <span class="stat-label">Revenue</span>
+                            </div>
+                            <div class="stat-trend up"><i class="fas fa-arrow-up"></i> 8.2%</div>
+                        </div>
+                        <div class="stat-card card-users">
+                            <div class="stat-icon"><i class="fas fa-users"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" data-target="34521">0</span>
+                                <span class="stat-label">Active Users</span>
+                            </div>
+                            <div class="stat-trend up"><i class="fas fa-arrow-up"></i> 5.7%</div>
+                        </div>
+                        <div class="stat-card card-restaurants">
+                            <div class="stat-icon"><i class="fas fa-store"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" data-target="2145">0</span>
+                                <span class="stat-label">Restaurants</span>
+                            </div>
+                            <div class="stat-trend down"><i class="fas fa-arrow-down"></i> 1.3%</div>
+                        </div>
+                    </div>
+
+                    <!-- Orders Table -->
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3>Recent Orders</h3>
+                            <a href="#" class="view-all">View all <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <table class="data-table" id="ordersTable">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Restaurant</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="order-id">#ZMT-7821</td>
+                                    <td>
+                                        <div class="customer-cell"><div class="customer-avatar" style="background:#E23744">R</div> Rahul Sharma</div>
+                                    </td>
+                                    <td>Barbeque Nation</td>
+                                    <td class="amount">₹1,250</td>
+                                    <td><span class="status-badge delivered">Delivered</span></td>
+                                    <td>26 Feb 2026</td>
+                                </tr>
+                                <tr>
+                                    <td class="order-id">#ZMT-7820</td>
+                                    <td>
+                                        <div class="customer-cell"><div class="customer-avatar" style="background:#2D9CDB">P</div> Priya Patel</div>
+                                    </td>
+                                    <td>Domino's Pizza</td>
+                                    <td class="amount">₹650</td>
+                                    <td><span class="status-badge in-transit">In Transit</span></td>
+                                    <td>26 Feb 2026</td>
+                                </tr>
+                                <tr>
+                                    <td class="order-id">#ZMT-7819</td>
+                                    <td>
+                                        <div class="customer-cell"><div class="customer-avatar" style="background:#27AE60">A</div> Amit Verma</div>
+                                    </td>
+                                    <td>Paradise Biryani</td>
+                                    <td class="amount">₹890</td>
+                                    <td><span class="status-badge preparing">Preparing</span></td>
+                                    <td>26 Feb 2026</td>
+                                </tr>
+                                <tr>
+                                    <td class="order-id">#ZMT-7818</td>
+                                    <td>
+                                        <div class="customer-cell"><div class="customer-avatar" style="background:#F2994A">S</div> Sneha Iyer</div>
+                                    </td>
+                                    <td>Haldiram's</td>
+                                    <td class="amount">₹420</td>
+                                    <td><span class="status-badge delivered">Delivered</span></td>
+                                    <td>25 Feb 2026</td>
+                                </tr>
+                                <tr>
+                                    <td class="order-id">#ZMT-7817</td>
+                                    <td>
+                                        <div class="customer-cell"><div class="customer-avatar" style="background:#9B51E0">K</div> Karthik Nair</div>
+                                    </td>
+                                    <td>McDonald's</td>
+                                    <td class="amount">₹380</td>
+                                    <td><span class="status-badge cancelled">Cancelled</span></td>
+                                    <td>25 Feb 2026</td>
+                                </tr>
+                                <tr>
+                                    <td class="order-id">#ZMT-7816</td>
+                                    <td>
+                                        <div class="customer-cell"><div class="customer-avatar" style="background:#EB5757">D</div> Deepika Reddy</div>
+                                    </td>
+                                    <td>Chai Point</td>
+                                    <td class="amount">₹210</td>
+                                    <td><span class="status-badge delivered">Delivered</span></td>
+                                    <td>25 Feb 2026</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Orders Section -->
+                <section id="section-orders" class="content-section">
+                    <div class="section-header">
+                        <h2>Orders Management</h2>
+                        <p class="section-subtitle">Track and manage all food delivery orders.</p>
+                    </div>
+                    <div class="placeholder-content">
+                        <i class="fas fa-shopping-bag"></i>
+                        <h3>Orders Module</h3>
+                        <p>Full order management with filters, search, and bulk actions coming soon.</p>
+                    </div>
+                </section>
+
+                <!-- Restaurants Section -->
+                <section id="section-restaurants" class="content-section">
+                    <div class="section-header">
+                        <h2>Restaurants</h2>
+                        <p class="section-subtitle">Manage registered restaurants and their details.</p>
+                    </div>
+                    <div class="placeholder-content">
+                        <i class="fas fa-store"></i>
+                        <h3>Restaurants Module</h3>
+                        <p>Add, edit, and manage restaurant listings, menus, and partner details.</p>
+                    </div>
+                </section>
+
+                <!-- Users Section -->
+                <section id="section-users" class="content-section">
+                    <div class="section-header">
+                        <h2>Users</h2>
+                        <p class="section-subtitle">View and manage user accounts.</p>
+                    </div>
+                    <div class="placeholder-content">
+                        <i class="fas fa-users"></i>
+                        <h3>Users Module</h3>
+                        <p>User management with role assignments, activity logs, and account actions.</p>
+                    </div>
+                </section>
+
+                <!-- Reviews Section -->
+                <section id="section-reviews" class="content-section">
+                    <div class="section-header">
+                        <h2>Reviews & Ratings</h2>
+                        <p class="section-subtitle">Monitor reviews and customer feedback.</p>
+                    </div>
+                    <div class="placeholder-content">
+                        <i class="fas fa-star"></i>
+                        <h3>Reviews Module</h3>
+                        <p>Moderate user reviews, ratings, and respond to customer feedback.</p>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="section-settings" class="content-section">
+                    <div class="section-header">
+                        <h2>Settings</h2>
+                        <p class="section-subtitle">Configure application and admin preferences.</p>
+                    </div>
+                    <div class="placeholder-content">
+                        <i class="fas fa-cog"></i>
+                        <h3>Settings Module</h3>
+                        <p>Application configuration, admin preferences, and system settings.</p>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
